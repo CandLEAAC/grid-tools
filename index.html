@@ -20,10 +20,10 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <script src="assets/vendor/fflate.min.js" defer></script>
-  <script src="assets/js/core.js?v=2" defer></script>
-  <script src="assets/js/app.js?v=2" type="module"></script>
+  <script src="assets/js/core.js?v=3" defer></script>
+  <script src="assets/js/app.js?v=11" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -51,17 +51,30 @@
       <h2 id="shrink-title" class="visually-hidden">Shrink a grid set</h2>
 
       <!-- Step 1: choose -->
-      <div id="step-choose" class="card">
+      <div id="startup" class="card" role="status">
+        <h3 class="card-title">Starting the Shrinker…</h3>
+        <p>If the Shrinker doesn’t load, refresh the page or try opening it in Chrome or Edge.</p>
+      </div>
+      <div id="step-choose" class="card" hidden>
         <label id="drop-zone" class="drop-zone" for="file-input">
-          <input id="file-input" type="file" accept=".gridset,.gridsetx">
+          <input id="file-input" type="file" multiple accept=".gridset,.gridsetx">
           <span class="drop-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 6v24m0-24-9 9m9-9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30v8a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
           </span>
-          <span class="drop-title">Choose your exported file</span>
-          <span class="button button-primary">Select a grid set</span>
-          <span class="drop-or">Or drag the saved file here</span>
+          <span class="drop-title">Choose one or more exported files</span>
+          <span class="button button-primary">Select grid sets</span>
+          <span class="drop-or">Or drag your files here</span>
           <span class="drop-hint">Files ending in <strong>.gridset</strong></span>
         </label>
+      </div>
+
+      <div id="step-options" class="card" hidden>
+        <h3 class="card-title" id="options-title" tabindex="-1"></h3>
+        <p id="folder-help" role="status">Choose a folder first. Each copy is saved before the next file starts. Matching names get a number.</p>
+        <button id="save-now" class="button button-primary">Save as you go</button>
+        <p>For large batches, saving as you go uses less memory. You can also keep copies in this tab, then download individually or save all to a folder.</p>
+        <button id="save-later" class="button button-secondary">Download when finished</button>
+        <p><button id="options-back" class="button button-secondary">Change selection</button></p>
       </div>
 
       <!-- Step 2: working -->
@@ -73,9 +86,20 @@
         </div>
         <p class="muted">Please keep this page open. Big grid sets can take a few minutes.</p>
         <button id="cancel-button" class="button button-secondary" type="button">Cancel</button>
+        <p id="running-total" role="status"></p>
+        <div id="running-results"></div>
       </div>
 
       <!-- Step 3: done -->
+      <div id="step-batch" class="card" hidden>
+        <h3 class="card-title" id="batch-title" tabindex="-1"></h3>
+        <p id="batch-total"></p>
+        <button id="save-all" class="button button-primary" hidden>Save all to folder</button>
+        <p id="save-status" role="status"></p>
+        <div id="finished-results"><ol id="batch-results"></ol></div>
+        <button id="batch-again" class="button button-secondary">Choose more grid sets</button>
+      </div>
+
       <div id="step-done" class="card" hidden>
         <div class="done-header">
           <span class="done-tick" aria-hidden="true">
@@ -138,7 +162,7 @@
           <li>
             <span class="step-number" aria-hidden="true">2</span>
             <h3>Shrink it here</h3>
-            <p>Drag your saved file into the box above, or select <strong>Select a grid set</strong>. When it is ready, select <strong>Download smaller grid set</strong>.</p>
+            <p>Drag files into the box above or choose <strong>Select grid sets</strong>. For batches in supported browsers, choose <strong>Save as you go</strong> to save each copy immediately, or <strong>Download when finished</strong> for individual downloads and <strong>Save all to folder</strong>.</p>
           </li>
           <li id="import-grid-set">
             <span class="step-number" aria-hidden="true">3</span>
@@ -158,6 +182,20 @@
         <h3 class="faq-title">Questions</h3>
         <div class="faq">
           <details>
+            <summary>Can I shrink multiple grid sets at once?</summary>
+            <p>Yes. Choose <strong>Select grid sets</strong> and select several exported files, or drag them into the box together. The Shrinker works through them one at a time. Keep this tab open until it finishes.</p>
+          </details>
+          <details>
+            <summary>What’s the difference between the two saving options?</summary>
+            <p><strong>Save as you go</strong> lets you choose a folder first. Each copy is saved as soon as it’s ready. This uses less memory for large batches.</p>
+            <p><strong>Download when finished</strong> keeps the results in this tab. Download individual files or choose <strong>Save all to folder</strong> before closing the tab.</p>
+            <p>If your browser doesn’t support folder saving, you can still download files individually. For folder saving, try Chrome or Edge on a computer.</p>
+          </details>
+          <details>
+            <summary>Will my original grid sets be overwritten?</summary>
+            <p>The Shrinker creates separate copies. When saving to a folder, it adds a number if a name is already taken. For individual downloads, choose a different name if your browser asks whether to replace a file.</p>
+          </details>
+          <details>
             <summary>What does this tool change?</summary>
             <p>Only the pictures stored inside the grid set (for example screenshots and photos). Text, symbols, cell commands, sounds, links and settings are unaffected.</p>
           </details>
@@ -166,7 +204,7 @@
             <p>They should look the same. Every picture is checked against the original after it is made smaller, and if it would look different the original picture is kept instead. Transparency is preserved.</p>
           </details>
           <details>
-            <summary>Why was my grid set rejected?</summary>
+            <summary>Can I shrink a licensed grid set?</summary>
             <p>Licensed grid sets, usually ending in <strong>.gridsetx</strong>, cannot be opened by this tool. You will need to get your grid set unlicensed before you can shrink it here.</p>
           </details>
           <details>
@@ -186,6 +224,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>Any questions, contact Alice directly via Teams</p>
+      <small>Version 1.1</small>
     </div>
   </footer>
 </body>

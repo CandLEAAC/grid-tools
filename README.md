@@ -14,8 +14,8 @@ Typical result: a 46 MB grid set becomes 12.5 MB.
 ## Using it
 
 1. Export the grid set from Grid 3 as a `.gridset` file.
-2. Open the Grid set Shrinker page and drag the file onto it.
-3. Click **Download smaller grid set** when it finishes.
+2. Open the Grid set Shrinker page and select or drag in one or more exported files.
+3. Download a single result or choose a batch option below.
 4. Import the smaller grid set into Grid 3 and check it on a device before sharing it.
 
 Licensed grid sets, usually `.gridsetx`, can't be shrunk. Choose a grid set that
@@ -24,6 +24,20 @@ does not require a licence.
 It's safe to shrink a grid set more than once, or one built from pages of grid sets
 that were already shrunk. Pictures that have been shrunk before are always left
 exactly as they are.
+
+## Version 1.1 — batch shrinking
+
+- **Save as you go** writes each completed copy to a chosen folder. This
+  uses less memory for large batches. Existing names get numbered copies.
+- **Download when finished** keeps results in the tab for individual
+  downloads or **Save all to folder**. Save before closing the tab.
+- Cancelling the remaining files keeps completed results available.
+  Files without eligible pictures are skipped. Unchanged files retain
+  their original bytes. The existing picture quality rules still apply.
+
+Folder saving requires a browser with directory picker support on HTTPS
+or localhost. Try desktop Chrome or Edge. Individual downloads remain
+available without folder support.
 
 ## Running it on your own computer
 
@@ -46,6 +60,13 @@ Changes go in through a pull request to `main`. Once merged, GitHub Pages update
 the live site automatically within a minute or two. There is no build step.
 
 ## Testing
+
+Run `node tests/regressions.mjs` and `node tests/batch.cjs` with Playwright
+and Edge installed. Set `BATCH_BROWSER=chrome` to test Chrome. The batch
+suite uses synthetic files and browser-private storage. Check the native
+folder prompt and open saved copies in Grid 3 before rollout.
+`tests/batch-real.cjs` is optional and requires separate local review
+fixtures. Never commit personal data or grid sets.
 
 Needs Node 20+ and Python 3 with Pillow and NumPy.
 
