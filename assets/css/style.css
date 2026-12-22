@@ -6,19 +6,20 @@
 }
 
 :root {
+  color-scheme: light dark;
   --purple: #7c5584;
-  --purple-dark: #5e3f65;
-  --purple-tint: #f4eef5;
+  --purple-dark: light-dark(#5e3f65, #d8b9df);
+  --purple-tint: light-dark(#f4eef5, #382d40);
   --orange: #f66123;
   --orange-dark: #c9450e;
-  --ink: #1f1a21;
-  --ink-soft: #54595f;
-  --line: #e2d9e4;
-  --bg: #fbf9fb;
-  --card: #ffffff;
-  --success: #2e7d4f;
-  --error: #b3261e;
-  --error-tint: #fdecea;
+  --ink: light-dark(#1f1a21, #f5eff6);
+  --ink-soft: light-dark(#54595f, #c4b9c9);
+  --line: light-dark(#e2d9e4, #514558);
+  --bg: light-dark(#fbf9fb, #201c24);
+  --card: light-dark(#ffffff, #2b2530);
+  --success: light-dark(#2e7d4f, #93d8ab);
+  --error: light-dark(#b3261e, #ffb7ac);
+  --error-tint: light-dark(#fdecea, #43242a);
   --radius: 18px;
   --shadow: 0 10px 30px rgba(60, 30, 70, 0.08), 0 2px 6px rgba(60, 30, 70, 0.06);
   --font: "Fredoka", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -108,13 +109,13 @@ a { color: var(--purple-dark); }
   cursor: pointer; text-decoration: none; transition: background 0.15s, transform 0.05s;
 }
 .button:active { transform: translateY(1px); }
-.button-primary { background: var(--orange); color: #fff; }
+.button-primary { background: var(--orange-dark); color: #fff; }
 .button-primary:hover { background: var(--orange-dark); }
-.button-secondary { background: #fff; color: var(--purple-dark); border-color: var(--purple); }
+.button-secondary { background: var(--card); color: var(--purple-dark); border-color: var(--purple); }
 .button-secondary:hover { background: var(--purple-tint); }
 .button-large { font-size: 1.35rem; padding: 18px 36px; margin: 8px 0 4px; }
 
-.file-name { color: var(--purple); word-break: break-word; }
+.file-name { color: var(--purple-dark); word-break: break-word; }
 .status { font-size: 1.2rem; margin: 0 0 16px; }
 .muted { color: var(--ink-soft); font-size: 1rem; }
 
@@ -145,7 +146,7 @@ a { color: var(--purple-dark); }
 .size-value { font-size: 1.8rem; font-weight: 600; }
 .size-after { color: var(--success); }
 .size-arrow { font-size: 1.8rem; color: var(--ink-soft); }
-.saving { margin-left: auto; background: #e8f5ec; padding: 8px 18px; border-radius: 14px; }
+.saving { margin-left: auto; background: light-dark(#e8f5ec, #253b2d); padding: 8px 18px; border-radius: 14px; }
 .saving .size-value { color: var(--success); }
 
 .details { margin: 20px 0; }
@@ -155,7 +156,7 @@ a { color: var(--purple-dark); }
 #step-done .button-secondary, #step-working .button-secondary { margin-top: 8px; }
 
 /* How to */
-.how-to { background: #fff; border-top: 1px solid var(--line); padding: 56px 0 64px; }
+.how-to { background: var(--card); border-top: 1px solid var(--line); padding: 56px 0 64px; }
 .how-to h2 { font-size: 2.2rem; color: var(--purple-dark); margin-bottom: 8px; }
 .how-to-intro { margin: 0; color: var(--ink-soft); }
 .how-to-intro, .steps p, .export-steps { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; line-height: 1.65; }
@@ -184,7 +185,7 @@ a { color: var(--purple-dark); }
 .faq p { margin: 10px 0 0; color: var(--ink-soft); }
 
 /* Footer */
-.site-footer { background: var(--purple-dark); color: #fff; padding: 20px 0; font-size: 1rem; }
+.site-footer { background: #5e3f65; color: #fff; padding: 20px 0; font-size: 1rem; }
 .site-footer p { margin: 0; opacity: 0.85; }
 
 @media (max-width: 600px) {
@@ -199,31 +200,15 @@ a { color: var(--purple-dark); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --purple-dark: #d8b9df;
-    --purple-tint: #382d40;
-    --ink: #f5eff6;
-    --ink-soft: #c4b9c9;
-    --line: #63566a;
-    --bg: #201c24;
-    --card: #2b2530;
-    --success: #93d8ab;
-    --error: #ffb7ac;
-    --error-tint: #43242a;
-  }
-
-  .skip-link { background: var(--ink); color: var(--bg); }
-  .button-primary { background: #b8400c; }
-  .button-primary:hover { background: #a43709; }
-  .button-secondary, .how-to { background: var(--card); }
-  .button-secondary { border-color: var(--purple-dark); }
-  .button-secondary:hover { background: var(--purple-tint); }
-  .drop-icon, .faq-title { color: var(--purple-dark); }
-  .drop-zone:hover, .drop-zone.is-dragging { border-color: var(--purple-dark); }
-  .import-link:hover, .import-link:focus-visible { background-color: var(--purple-tint); }
-  .saving { background: #253b2d; }
-  .site-footer { background: #5e3f65; }
+#batch-results { list-style: none; padding: 0; width: 100%; }
+#batch-results li {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem; padding: 1rem 0;
+  border-top: 1px solid #ccd7df; text-align: left;
 }
+#batch-results div { flex: 1 1 15rem; min-width: 0; overflow-wrap: anywhere; }
+#batch-results strong, #batch-results small { display: block; }
+#step-batch button:disabled { opacity: .65; cursor: wait; }
+#save-all[hidden] { display: none; }
+#step-options .button, #step-working .button, #step-batch .button { max-width: 100%; overflow-wrap: anywhere; }
+#save-status, #running-total, #working-status { overflow-wrap: anywhere; }

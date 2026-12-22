@@ -117,7 +117,7 @@ for (const metadataSize of [0, 1024]) {
     await new Promise(resolve => setImmediate(resolve));
     workers.at(-1).onmessage({ data: reduced
       ? { id: 1, status: 'shrunk', method: 'lossless', packed: C.packReplacement(pngSignature, 0) }
-      : { id: 1, status: 'kept', reason: 'already small' } });
+      : { id: 1, status: 'kept', reason: 'already as small as it can be' } });
     await completed;
     assert.equal(element('step-done').hidden, false);
     assert.equal(element('size-before').textContent, '20 KB');
@@ -128,7 +128,8 @@ for (const metadataSize of [0, 1024]) {
     assert.equal(element('size-saving').textContent,
       Math.round((1 - expectedSize / sizedOriginal.length) * 100) + '%');
     assert.equal(element('done-title').textContent,
-      reduced ? 'Your grid set is ready' : 'This grid set is already small');
+      reduced ? 'Your grid set is ready' : 'Grid set unchanged');
+    if (!reduced) assert.match(element('done-summary').textContent, /5% smaller/);
   }
 }
 

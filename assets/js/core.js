@@ -75,7 +75,7 @@
       throw new GridsetError('unsupported', 'Split ZIP archives are not supported. Export a single grid set from Grid 3.');
     }
     if (count === 0xffff || cdOffset === 0xffffffff || cdSize === 0xffffffff) {
-      throw new GridsetError('zip64', 'This grid set is too large for this tool (over 4 GB).');
+      throw new GridsetError('zip64', 'The Shrinker can’t open this archive format (ZIP64).');
     }
     const comment = b.subarray(eocd + 22, eocd + 22 + u16(b, eocd + 20));
     const cdEnd = cdOffset + cdSize;
@@ -107,7 +107,7 @@
       e.comment = b.subarray(p + 46 + nLen + xLen, p + 46 + nLen + xLen + cLen);
       e.name = decodeName(e.nameBytes, e.flags);
       if (e.csize === 0xffffffff || e.usize === 0xffffffff || e.localOffset === 0xffffffff) {
-        throw new GridsetError('zip64', 'This grid set is too large for this tool (over 4 GB).');
+        throw new GridsetError('zip64', 'The Shrinker can’t open this archive format (ZIP64).');
       }
       const lp = e.localOffset;
       if (lp + 30 > cdOffset) damaged();
